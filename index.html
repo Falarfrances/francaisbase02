@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercices de Français - Niveau Débutant (Suite)</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2ecc71;
+            --accent-color: #e74c3c;
+            --light-color: #ecf0f1;
+            --dark-color: #34495e;
+            --correct-color: #2ecc71;
+            --incorrect-color: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+            padding: 0;
+            margin: 0;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 1.5rem 0;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 0.5rem;
+        }
+        
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+            margin: 1rem 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .text-content {
+            background-color: var(--light-color);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .exercise {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .exercise-title {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .exercise-description {
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .option:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .option input {
+            margin-right: 1rem;
+        }
+        
+        .option label {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+        
+        .fill-blank {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .fill-blank input {
+            width: 120px;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .matching-exercise {
+            margin-bottom: 1.5rem;
+        }
+        
+        .matching-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 0.8rem;
+        }
+        
+        .matching-item span {
+            min-width: 200px;
+        }
+        
+        .matching-item select {
+            flex-grow: 1;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .ordering-exercise {
+            margin-bottom: 1.5rem;
+        }
+        
+        .ordering-item {
+            padding: 0.8rem;
+            background-color: var(--light-color);
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+            cursor: move;
+        }
+        
+        .ordering-container {
+            min-height: 50px;
+            border: 2px dashed #ccc;
+            border-radius: 5px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .error-correction {
+            margin-bottom: 1.5rem;
+        }
+        
+        .error-text {
+            padding: 1rem;
+            background-color: var(--light-color);
+            border-radius: 5px;
+            margin-bottom: 0.8rem;
+        }
+        
+        .correction-input {
+            width: 100%;
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 0.8rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-check {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-check:hover {
+            background-color: #27ae60;
+        }
+        
+        .btn-reset {
+            background-color: var(--accent-color);
+            margin-left: 1rem;
+        }
+        
+        .btn-reset:hover {
+            background-color: #c0392b;
+        }
+        
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        .feedback.correct {
+            background-color: rgba(46, 204, 113, 0.2);
+            border: 1px solid var(--correct-color);
+            color: #27ae60;
+            display: block;
+        }
+        
+        .feedback.incorrect {
+            background-color: rgba(231, 76, 60, 0.2);
+            border: 1px solid var(--incorrect-color);
+            color: #c0392b;
+            display: block;
+        }
+        
+        .image-container {
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+        
+        .image-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            margin-top: 3rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section {
+                padding: 1.5rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .exercise {
+                padding: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Exercices de Français</h1>
+            <p>Niveau débutant - Apprenez le français de façon interactive (Suite)</p>
+        </div>
+    </header>
+    
+    <div class="container">
+        <!-- Section 6: Description personnelle -->
+        <section id="section6" class="section">
+            <h2>6. Description personnelle</h2>
+            
+            <div class="image-container">
+                <img src="images/description_personnelle.jpg" alt="Personne se décrivant" id="img-description">
+            </div>
+            
+            <div class="text-content">
+                <p>Bonjour, je m'appelle Sofia.</p>
+                <p>Je suis petite, j'ai les cheveux bruns et les yeux verts. Je porte souvent un jean et un t-shirt. J'aime sourire et rire avec mes amis. Je suis gentille et un peu timide. J'adore les animaux, surtout les chats ! Et toi, comment es-tu ? Tu es grand ou petit ? Tu as les cheveux longs ou courts ?</p>
+            </div>
+            
+            <h3>Exercices</h3>
+            
+            <!-- Exercice 1: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 1: Choisissez la bonne réponse</div>
+                <div class="exercise-description">De quelle couleur sont les yeux de Sofia ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s6e1" id="s6e1-option1" value="0">
+                        <label for="s6e1-option1">Bleus</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e1" id="s6e1-option2" value="1">
+                        <label for="s6e1-option2">Marrons</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e1" id="s6e1-option3" value="2">
+                        <label for="s6e1-option3">Verts</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e1" id="s6e1-option4" value="3">
+                        <label for="s6e1-option4">Noirs</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s6e1', 2)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s6e1')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s6e1" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 2: Texte à trous -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 2: Complétez les phrases</div>
+                <div class="exercise-description">Complétez les phrases avec les informations sur Sofia.</div>
+                
+                <div>
+                    <div class="fill-blank">
+                        <span>Sofia a les cheveux </span>
+                        <input type="text" id="s6e2-blank1">
+                        <span> et les yeux </span>
+                        <input type="text" id="s6e2-blank2">
+                        <span>.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>Elle porte souvent un </span>
+                        <input type="text" id="s6e2-blank3">
+                        <span> et un </span>
+                        <input type="text" id="s6e2-blank4">
+                        <span>.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>Sofia adore les </span>
+                        <input type="text" id="s6e2-blank5">
+                        <span>, surtout les </span>
+                        <input type="text" id="s6e2-blank6">
+                        <span>.</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkFillBlanks('s6e2', ['bruns', 'verts', 'jean', 't-shirt', 'animaux', 'chats'])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s6e2')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s6e2" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 3: Association -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 3: Associez les caractéristiques</div>
+                <div class="exercise-description">Associez chaque caractéristique à la bonne catégorie.</div>
+                
+                <div class="matching-exercise">
+                    <div class="matching-item">
+                        <span>1. Bruns</span>
+                        <select id="s6e3-match1">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cheveux</option>
+                            <option value="1">Yeux</option>
+                            <option value="2">Vêtements</option>
+                            <option value="3">Personnalité</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>2. Verts</span>
+                        <select id="s6e3-match2">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cheveux</option>
+                            <option value="1">Yeux</option>
+                            <option value="2">Vêtements</option>
+                            <option value="3">Personnalité</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>3. Jean et t-shirt</span>
+                        <select id="s6e3-match3">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cheveux</option>
+                            <option value="1">Yeux</option>
+                            <option value="2">Vêtements</option>
+                            <option value="3">Personnalité</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>4. Gentille et timide</span>
+                        <select id="s6e3-match4">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cheveux</option>
+                            <option value="1">Yeux</option>
+                            <option value="2">Vêtements</option>
+                            <option value="3">Personnalité</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMatching('s6e3', [0, 1, 2, 3])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s6e3')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s6e3" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 4: Correction d'erreurs -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 4: Corrigez les erreurs</div>
+                <div class="exercise-description">Trouvez et corrigez les erreurs dans ces phrases sur Sofia.</div>
+                
+                <div class="error-correction">
+                    <div class="error-text">1. Sofia est grande avec les cheveux blonds.</div>
+                    <input type="text" class="correction-input" id="s6e4-correction1" placeholder="Correction...">
+                    
+                    <div class="error-text">2. Elle a les yeux bleus et porte souvent une robe.</div>
+                    <input type="text" class="correction-input" id="s6e4-correction2" placeholder="Correction...">
+                    
+                    <div class="error-text">3. Sofia déteste les animaux, surtout les chiens.</div>
+                    <input type="text" class="correction-input" id="s6e4-correction3" placeholder="Correction...">
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkCorrections('s6e4', [
+                        'Sofia est petite avec les cheveux bruns.',
+                        'Elle a les yeux verts et porte souvent un jean et un t-shirt.',
+                        'Sofia adore les animaux, surtout les chats.'
+                    ])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s6e4')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s6e4" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 5: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 5: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Comment est la personnalité de Sofia ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s6e5" id="s6e5-option1" value="0">
+                        <label for="s6e5-option1">Sérieuse et stricte</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e5" id="s6e5-option2" value="1">
+                        <label for="s6e5-option2">Gentille et un peu timide</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e5" id="s6e5-option3" value="2">
+                        <label for="s6e5-option3">Bavarde et extravertie</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s6e5" id="s6e5-option4" value="3">
+                        <label for="s6e5-option4">Impatiente et nerveuse</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s6e5', 1)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s6e5')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s6e5" class="feedback"></div>
+            </div>
+        </section>
+        
+        <!-- Section 7: Les heures -->
+        <section id="section7" class="section">
+            <h2>7. Les heures</h2>
+            
+            <div class="image-container">
+                <img src="images/heures.jpg" alt="Horloge et activités quotidiennes" id="img-heures">
+            </div>
+            
+            <div class="text-content">
+                <p>Il est huit heures, je me lève.</p>
+                <p>À huit heures et demie, je prends mon petit déjeuner. À neuf heures, je vais à l'école. À midi, je déjeune avec mes amis. L'après-midi, je finis les cours à seize heures. Le soir, je dîne à dix-neuf heures et je vais dormir à vingt-deux heures. Et toi, à quelle heure tu te lèves ? Et à quelle heure tu manges ?</p>
+            </div>
+            
+            <h3>Exercices</h3>
+            
+            <!-- Exercice 1: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 1: Choisissez la bonne réponse</div>
+                <div class="exercise-description">À quelle heure la personne se lève-t-elle ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s7e1" id="s7e1-option1" value="0">
+                        <label for="s7e1-option1">À sept heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e1" id="s7e1-option2" value="1">
+                        <label for="s7e1-option2">À huit heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e1" id="s7e1-option3" value="2">
+                        <label for="s7e1-option3">À huit heures et demie</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e1" id="s7e1-option4" value="3">
+                        <label for="s7e1-option4">À neuf heures</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s7e1', 1)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s7e1')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s7e1" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 2: Texte à trous -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 2: Complétez les phrases</div>
+                <div class="exercise-description">Complétez les phrases avec les heures correctes.</div>
+                
+                <div>
+                    <div class="fill-blank">
+                        <span>À </span>
+                        <input type="text" id="s7e2-blank1">
+                        <span> heures et demie, je prends mon petit déjeuner.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>À </span>
+                        <input type="text" id="s7e2-blank2">
+                        <span> heures, je vais à l'école.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>À </span>
+                        <input type="text" id="s7e2-blank3">
+                        <span>, je déjeune avec mes amis.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>Je finis les cours à </span>
+                        <input type="text" id="s7e2-blank4">
+                        <span> heures.</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkFillBlanks('s7e2', ['huit', 'neuf', 'midi', 'seize'])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s7e2')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s7e2" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 3: Association -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 3: Associez les heures et les activités</div>
+                <div class="exercise-description">Associez chaque heure avec l'activité correspondante.</div>
+                
+                <div class="matching-exercise">
+                    <div class="matching-item">
+                        <span>1. Huit heures</span>
+                        <select id="s7e3-match1">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se lever</option>
+                            <option value="1">Prendre le petit déjeuner</option>
+                            <option value="2">Aller à l'école</option>
+                            <option value="3">Dîner</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>2. Huit heures et demie</span>
+                        <select id="s7e3-match2">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se lever</option>
+                            <option value="1">Prendre le petit déjeuner</option>
+                            <option value="2">Aller à l'école</option>
+                            <option value="3">Dîner</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>3. Neuf heures</span>
+                        <select id="s7e3-match3">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se lever</option>
+                            <option value="1">Prendre le petit déjeuner</option>
+                            <option value="2">Aller à l'école</option>
+                            <option value="3">Dîner</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>4. Dix-neuf heures</span>
+                        <select id="s7e3-match4">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se lever</option>
+                            <option value="1">Prendre le petit déjeuner</option>
+                            <option value="2">Aller à l'école</option>
+                            <option value="3">Dîner</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMatching('s7e3', [0, 1, 2, 3])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s7e3')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s7e3" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 4: Correction d'erreurs -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 4: Corrigez les erreurs</div>
+                <div class="exercise-description">Trouvez et corrigez les erreurs dans ces phrases sur les heures.</div>
+                
+                <div class="error-correction">
+                    <div class="error-text">1. Je me lève à neuf heures.</div>
+                    <input type="text" class="correction-input" id="s7e4-correction1" placeholder="Correction...">
+                    
+                    <div class="error-text">2. Je prends mon petit déjeuner à huit heures.</div>
+                    <input type="text" class="correction-input" id="s7e4-correction2" placeholder="Correction...">
+                    
+                    <div class="error-text">3. Je dîne à vingt heures et je vais dormir à vingt-trois heures.</div>
+                    <input type="text" class="correction-input" id="s7e4-correction3" placeholder="Correction...">
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkCorrections('s7e4', [
+                        'Je me lève à huit heures.',
+                        'Je prends mon petit déjeuner à huit heures et demie.',
+                        'Je dîne à dix-neuf heures et je vais dormir à vingt-deux heures.'
+                    ])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s7e4')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s7e4" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 5: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 5: Choisissez la bonne réponse</div>
+                <div class="exercise-description">À quelle heure la personne va-t-elle dormir ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s7e5" id="s7e5-option1" value="0">
+                        <label for="s7e5-option1">À vingt heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e5" id="s7e5-option2" value="1">
+                        <label for="s7e5-option2">À vingt et une heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e5" id="s7e5-option3" value="2">
+                        <label for="s7e5-option3">À vingt-deux heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s7e5" id="s7e5-option4" value="3">
+                        <label for="s7e5-option4">À vingt-trois heures</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s7e5', 2)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s7e5')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s7e5" class="feedback"></div>
+            </div>
+        </section>
+        
+        <!-- Section 8: Routine -->
+        <section id="section8" class="section">
+            <h2>8. Routine</h2>
+            
+            <div class="image-container">
+                <img src="images/routine.jpg" alt="Activités quotidiennes" id="img-routine">
+            </div>
+            
+            <div class="text-content">
+                <p>Chaque jour, j'ai une routine.</p>
+                <p>Je me lève à sept heures. Je me lave, je m'habille et je prends mon petit déjeuner. Ensuite, je vais à l'école. L'après-midi, je rentre à la maison, je fais mes devoirs et je joue un peu. Le soir, je dîne avec ma famille et je regarde la télé. Puis, je me brosse les dents et je vais au lit. Et toi, que fais-tu dans ta journée ?</p>
+            </div>
+            
+            <h3>Exercices</h3>
+            
+            <!-- Exercice 1: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 1: Choisissez la bonne réponse</div>
+                <div class="exercise-description">À quelle heure la personne se lève-t-elle ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s8e1" id="s8e1-option1" value="0">
+                        <label for="s8e1-option1">À six heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e1" id="s8e1-option2" value="1">
+                        <label for="s8e1-option2">À sept heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e1" id="s8e1-option3" value="2">
+                        <label for="s8e1-option3">À huit heures</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e1" id="s8e1-option4" value="3">
+                        <label for="s8e1-option4">À neuf heures</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s8e1', 1)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s8e1')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s8e1" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 2: Texte à trous -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 2: Complétez les phrases</div>
+                <div class="exercise-description">Complétez les phrases avec les verbes appropriés.</div>
+                
+                <div>
+                    <div class="fill-blank">
+                        <span>Je me </span>
+                        <input type="text" id="s8e2-blank1">
+                        <span>, je m'</span>
+                        <input type="text" id="s8e2-blank2">
+                        <span> et je </span>
+                        <input type="text" id="s8e2-blank3">
+                        <span> mon petit déjeuner.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>L'après-midi, je </span>
+                        <input type="text" id="s8e2-blank4">
+                        <span> à la maison, je </span>
+                        <input type="text" id="s8e2-blank5">
+                        <span> mes devoirs et je </span>
+                        <input type="text" id="s8e2-blank6">
+                        <span> un peu.</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkFillBlanks('s8e2', ['lave', 'habille', 'prends', 'rentre', 'fais', 'joue'])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s8e2')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s8e2" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 3: Association -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 3: Associez les moments de la journée et les activités</div>
+                <div class="exercise-description">Associez chaque moment de la journée avec l'activité correspondante.</div>
+                
+                <div class="matching-exercise">
+                    <div class="matching-item">
+                        <span>1. Le matin</span>
+                        <select id="s8e3-match1">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se laver et s'habiller</option>
+                            <option value="1">Faire les devoirs</option>
+                            <option value="2">Dîner avec la famille</option>
+                            <option value="3">Se brosser les dents</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>2. L'après-midi</span>
+                        <select id="s8e3-match2">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se laver et s'habiller</option>
+                            <option value="1">Faire les devoirs</option>
+                            <option value="2">Dîner avec la famille</option>
+                            <option value="3">Se brosser les dents</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>3. Le soir</span>
+                        <select id="s8e3-match3">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se laver et s'habiller</option>
+                            <option value="1">Faire les devoirs</option>
+                            <option value="2">Dîner avec la famille</option>
+                            <option value="3">Se brosser les dents</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>4. Avant de dormir</span>
+                        <select id="s8e3-match4">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Se laver et s'habiller</option>
+                            <option value="1">Faire les devoirs</option>
+                            <option value="2">Dîner avec la famille</option>
+                            <option value="3">Se brosser les dents</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMatching('s8e3', [0, 1, 2, 3])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s8e3')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s8e3" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 4: Correction d'erreurs -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 4: Corrigez les erreurs</div>
+                <div class="exercise-description">Trouvez et corrigez les erreurs dans ces phrases sur la routine.</div>
+                
+                <div class="error-correction">
+                    <div class="error-text">1. Je me lève à neuf heures et je prends mon déjeuner.</div>
+                    <input type="text" class="correction-input" id="s8e4-correction1" placeholder="Correction...">
+                    
+                    <div class="error-text">2. L'après-midi, je rentre à la maison et je regarde la télé.</div>
+                    <input type="text" class="correction-input" id="s8e4-correction2" placeholder="Correction...">
+                    
+                    <div class="error-text">3. Le soir, je dîne seul et je vais au lit.</div>
+                    <input type="text" class="correction-input" id="s8e4-correction3" placeholder="Correction...">
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkCorrections('s8e4', [
+                        'Je me lève à sept heures et je prends mon petit déjeuner.',
+                        'L\'après-midi, je rentre à la maison, je fais mes devoirs et je joue un peu.',
+                        'Le soir, je dîne avec ma famille et je regarde la télé.'
+                    ])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s8e4')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s8e4" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 5: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 5: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Que fait la personne après le dîner ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s8e5" id="s8e5-option1" value="0">
+                        <label for="s8e5-option1">Elle fait ses devoirs</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e5" id="s8e5-option2" value="1">
+                        <label for="s8e5-option2">Elle regarde la télé</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e5" id="s8e5-option3" value="2">
+                        <label for="s8e5-option3">Elle joue avec ses amis</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s8e5" id="s8e5-option4" value="3">
+                        <label for="s8e5-option4">Elle va à l'école</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s8e5', 1)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s8e5')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s8e5" class="feedback"></div>
+            </div>
+        </section>
+        
+        <!-- Section 9: Famille -->
+        <section id="section9" class="section">
+            <h2>9. Famille</h2>
+            
+            <div class="image-container">
+                <img src="images/famille.jpg" alt="Famille heureuse" id="img-famille">
+            </div>
+            
+            <div class="text-content">
+                <p>Ma famille est très sympa.</p>
+                <p>Il y a mon père, ma mère, mon frère et moi. Mon père s'appelle Marc, il aime cuisiner. Ma mère s'appelle Julie, elle aime lire. Mon frère s'appelle Hugo, il a 10 ans. Il est drôle et il aime les jeux vidéo. Le week-end, nous allons au parc ensemble. Et dans ta famille, il y a combien de personnes ?</p>
+            </div>
+            
+            <h3>Exercices</h3>
+            
+            <!-- Exercice 1: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 1: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Comment s'appelle le frère ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s9e1" id="s9e1-option1" value="0">
+                        <label for="s9e1-option1">Marc</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e1" id="s9e1-option2" value="1">
+                        <label for="s9e1-option2">Julie</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e1" id="s9e1-option3" value="2">
+                        <label for="s9e1-option3">Hugo</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e1" id="s9e1-option4" value="3">
+                        <label for="s9e1-option4">Thomas</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s9e1', 2)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s9e1')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s9e1" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 2: Texte à trous -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 2: Complétez les phrases</div>
+                <div class="exercise-description">Complétez les phrases avec les informations sur la famille.</div>
+                
+                <div>
+                    <div class="fill-blank">
+                        <span>Mon père s'appelle </span>
+                        <input type="text" id="s9e2-blank1">
+                        <span>, il aime </span>
+                        <input type="text" id="s9e2-blank2">
+                        <span>.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>Ma mère s'appelle </span>
+                        <input type="text" id="s9e2-blank3">
+                        <span>, elle aime </span>
+                        <input type="text" id="s9e2-blank4">
+                        <span>.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>Mon frère a </span>
+                        <input type="text" id="s9e2-blank5">
+                        <span> ans et il aime les </span>
+                        <input type="text" id="s9e2-blank6">
+                        <span>.</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkFillBlanks('s9e2', ['Marc', 'cuisiner', 'Julie', 'lire', '10', 'jeux vidéo'])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s9e2')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s9e2" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 3: Association -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 3: Associez les personnes et leurs activités préférées</div>
+                <div class="exercise-description">Associez chaque personne avec son activité préférée.</div>
+                
+                <div class="matching-exercise">
+                    <div class="matching-item">
+                        <span>1. Marc (le père)</span>
+                        <select id="s9e3-match1">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cuisiner</option>
+                            <option value="1">Lire</option>
+                            <option value="2">Jouer aux jeux vidéo</option>
+                            <option value="3">Aller au parc</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>2. Julie (la mère)</span>
+                        <select id="s9e3-match2">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cuisiner</option>
+                            <option value="1">Lire</option>
+                            <option value="2">Jouer aux jeux vidéo</option>
+                            <option value="3">Aller au parc</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>3. Hugo (le frère)</span>
+                        <select id="s9e3-match3">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cuisiner</option>
+                            <option value="1">Lire</option>
+                            <option value="2">Jouer aux jeux vidéo</option>
+                            <option value="3">Aller au parc</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>4. Toute la famille</span>
+                        <select id="s9e3-match4">
+                            <option value="">Choisissez...</option>
+                            <option value="0">Cuisiner</option>
+                            <option value="1">Lire</option>
+                            <option value="2">Jouer aux jeux vidéo</option>
+                            <option value="3">Aller au parc</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMatching('s9e3', [0, 1, 2, 3])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s9e3')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s9e3" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 4: Correction d'erreurs -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 4: Corrigez les erreurs</div>
+                <div class="exercise-description">Trouvez et corrigez les erreurs dans ces phrases sur la famille.</div>
+                
+                <div class="error-correction">
+                    <div class="error-text">1. Mon père s'appelle Marc, il aime lire.</div>
+                    <input type="text" class="correction-input" id="s9e4-correction1" placeholder="Correction...">
+                    
+                    <div class="error-text">2. Ma mère s'appelle Julie, elle aime cuisiner.</div>
+                    <input type="text" class="correction-input" id="s9e4-correction2" placeholder="Correction...">
+                    
+                    <div class="error-text">3. Mon frère s'appelle Hugo, il a 12 ans et il aime le sport.</div>
+                    <input type="text" class="correction-input" id="s9e4-correction3" placeholder="Correction...">
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkCorrections('s9e4', [
+                        'Mon père s\'appelle Marc, il aime cuisiner.',
+                        'Ma mère s\'appelle Julie, elle aime lire.',
+                        'Mon frère s\'appelle Hugo, il a 10 ans et il aime les jeux vidéo.'
+                    ])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s9e4')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s9e4" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 5: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 5: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Combien de personnes y a-t-il dans cette famille ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s9e5" id="s9e5-option1" value="0">
+                        <label for="s9e5-option1">Deux personnes</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e5" id="s9e5-option2" value="1">
+                        <label for="s9e5-option2">Trois personnes</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e5" id="s9e5-option3" value="2">
+                        <label for="s9e5-option3">Quatre personnes</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s9e5" id="s9e5-option4" value="3">
+                        <label for="s9e5-option4">Cinq personnes</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s9e5', 2)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s9e5')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s9e5" class="feedback"></div>
+            </div>
+        </section>
+        
+        <!-- Section 10: Les directions -->
+        <section id="section10" class="section">
+            <h2>10. Les directions</h2>
+            
+            <div class="image-container">
+                <img src="images/directions.jpg" alt="Plan de ville avec directions" id="img-directions">
+            </div>
+            
+            <div class="text-content">
+                <p>Excusez-moi, où est la boulangerie ?</p>
+                <p>— C'est facile ! Tu vas tout droit, puis tu tournes à droite. La boulangerie est à côté de la pharmacie.</p>
+                <p>— Merci beaucoup ! Et la poste ?</p>
+                <p>— La poste est en face du supermarché, à gauche de la banque.</p>
+                <p>— Parfait ! Bonne journée !</p>
+                <p>— Merci, à vous aussi !</p>
+                <p>Et toi, sais-tu demander ton chemin en français ?</p>
+            </div>
+            
+            <h3>Exercices</h3>
+            
+            <!-- Exercice 1: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 1: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Où est la boulangerie ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s10e1" id="s10e1-option1" value="0">
+                        <label for="s10e1-option1">À côté de la banque</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e1" id="s10e1-option2" value="1">
+                        <label for="s10e1-option2">À côté de la pharmacie</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e1" id="s10e1-option3" value="2">
+                        <label for="s10e1-option3">En face du supermarché</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e1" id="s10e1-option4" value="3">
+                        <label for="s10e1-option4">À gauche de la banque</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s10e1', 1)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s10e1')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s10e1" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 2: Texte à trous -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 2: Complétez les phrases</div>
+                <div class="exercise-description">Complétez les phrases avec les directions appropriées.</div>
+                
+                <div>
+                    <div class="fill-blank">
+                        <span>Tu vas </span>
+                        <input type="text" id="s10e2-blank1">
+                        <span>, puis tu tournes à </span>
+                        <input type="text" id="s10e2-blank2">
+                        <span>.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>La boulangerie est </span>
+                        <input type="text" id="s10e2-blank3">
+                        <span> de la pharmacie.</span>
+                    </div>
+                    <div class="fill-blank">
+                        <span>La poste est </span>
+                        <input type="text" id="s10e2-blank4">
+                        <span> du supermarché, </span>
+                        <input type="text" id="s10e2-blank5">
+                        <span> de la banque.</span>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkFillBlanks('s10e2', ['tout droit', 'droite', 'à côté', 'en face', 'à gauche'])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s10e2')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s10e2" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 3: Association -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 3: Associez les lieux et leurs positions</div>
+                <div class="exercise-description">Associez chaque lieu avec sa position.</div>
+                
+                <div class="matching-exercise">
+                    <div class="matching-item">
+                        <span>1. La boulangerie</span>
+                        <select id="s10e3-match1">
+                            <option value="">Choisissez...</option>
+                            <option value="0">À côté de la pharmacie</option>
+                            <option value="1">En face du supermarché</option>
+                            <option value="2">À gauche de la banque</option>
+                            <option value="3">Tout droit puis à droite</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>2. La poste</span>
+                        <select id="s10e3-match2">
+                            <option value="">Choisissez...</option>
+                            <option value="0">À côté de la pharmacie</option>
+                            <option value="1">En face du supermarché</option>
+                            <option value="2">À gauche de la banque</option>
+                            <option value="3">Tout droit puis à droite</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>3. La banque</span>
+                        <select id="s10e3-match3">
+                            <option value="">Choisissez...</option>
+                            <option value="0">À côté de la pharmacie</option>
+                            <option value="1">En face du supermarché</option>
+                            <option value="2">À droite de la poste</option>
+                            <option value="3">Tout droit puis à droite</option>
+                        </select>
+                    </div>
+                    <div class="matching-item">
+                        <span>4. Comment aller à la boulangerie</span>
+                        <select id="s10e3-match4">
+                            <option value="">Choisissez...</option>
+                            <option value="0">À côté de la pharmacie</option>
+                            <option value="1">En face du supermarché</option>
+                            <option value="2">À gauche de la banque</option>
+                            <option value="3">Tout droit puis à droite</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMatching('s10e3', [0, 1, 2, 3])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s10e3')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s10e3" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 4: Correction d'erreurs -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 4: Corrigez les erreurs</div>
+                <div class="exercise-description">Trouvez et corrigez les erreurs dans ces phrases sur les directions.</div>
+                
+                <div class="error-correction">
+                    <div class="error-text">1. Tu vas à droite, puis tu tournes tout droit.</div>
+                    <input type="text" class="correction-input" id="s10e4-correction1" placeholder="Correction...">
+                    
+                    <div class="error-text">2. La boulangerie est en face de la pharmacie.</div>
+                    <input type="text" class="correction-input" id="s10e4-correction2" placeholder="Correction...">
+                    
+                    <div class="error-text">3. La poste est à côté du supermarché, à droite de la banque.</div>
+                    <input type="text" class="correction-input" id="s10e4-correction3" placeholder="Correction...">
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkCorrections('s10e4', [
+                        'Tu vas tout droit, puis tu tournes à droite.',
+                        'La boulangerie est à côté de la pharmacie.',
+                        'La poste est en face du supermarché, à gauche de la banque.'
+                    ])">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s10e4')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s10e4" class="feedback"></div>
+            </div>
+            
+            <!-- Exercice 5: Choix multiple -->
+            <div class="exercise">
+                <div class="exercise-title">Exercice 5: Choisissez la bonne réponse</div>
+                <div class="exercise-description">Comment demande-t-on son chemin en français ?</div>
+                
+                <div class="options">
+                    <div class="option">
+                        <input type="radio" name="s10e5" id="s10e5-option1" value="0">
+                        <label for="s10e5-option1">Où est... ?</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e5" id="s10e5-option2" value="1">
+                        <label for="s10e5-option2">Quand est... ?</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e5" id="s10e5-option3" value="2">
+                        <label for="s10e5-option3">Comment est... ?</label>
+                    </div>
+                    <div class="option">
+                        <input type="radio" name="s10e5" id="s10e5-option4" value="3">
+                        <label for="s10e5-option4">Pourquoi est... ?</label>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    <button class="btn btn-check" onclick="checkMultipleChoice('s10e5', 0)">Vérifier</button>
+                    <button class="btn btn-reset" onclick="resetExercise('s10e5')">Réinitialiser</button>
+                </div>
+                
+                <div id="feedback-s10e5" class="feedback"></div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2025 Exercices de Français - Niveau Débutant (Suite)</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fonction pour vérifier les réponses à choix multiple
+        function checkMultipleChoice(exerciseId, correctAnswer) {
+            const selectedOption = document.querySelector(`input[name="${exerciseId}"]:checked`);
+            const feedbackDiv = document.getElementById(`feedback-${exerciseId}`);
+            
+            if (!selectedOption) {
+                feedbackDiv.textContent = "Veuillez sélectionner une réponse.";
+                feedbackDiv.className = "feedback incorrect";
+                return;
+            }
+            
+            const isCorrect = parseInt(selectedOption.value) === correctAnswer;
+            
+            if (isCorrect) {
+                feedbackDiv.textContent = "Correct ! Bonne réponse.";
+                feedbackDiv.className = "feedback correct";
+            } else {
+                const correctOptionLabel = document.querySelector(`label[for="${exerciseId}-option${correctAnswer + 1}"]`).textContent;
+                feedbackDiv.textContent = `Incorrect. La bonne réponse est : ${correctOptionLabel}`;
+                feedbackDiv.className = "feedback incorrect";
+            }
+        }
+        
+        // Fonction pour vérifier les réponses à trous
+        function checkFillBlanks(exerciseId, correctAnswers) {
+            const feedbackDiv = document.getElementById(`feedback-${exerciseId}`);
+            let allCorrect = true;
+            let incorrectCount = 0;
+            
+            for (let i = 0; i < correctAnswers.length; i++) {
+                const input = document.getElementById(`${exerciseId}-blank${i + 1}`);
+                const userAnswer = input.value.trim().toLowerCase();
+                const correctAnswer = correctAnswers[i].toLowerCase();
+                
+                if (userAnswer !== correctAnswer) {
+                    allCorrect = false;
+                    incorrectCount++;
+                    input.style.borderColor = "var(--incorrect-color)";
+                } else {
+                    input.style.borderColor = "var(--correct-color)";
+                }
+            }
+            
+            if (allCorrect) {
+                feedbackDiv.textContent = "Correct ! Toutes les réponses sont bonnes.";
+                feedbackDiv.className = "feedback correct";
+            } else {
+                feedbackDiv.textContent = `Incorrect. ${incorrectCount} réponse(s) incorrecte(s).`;
+                feedbackDiv.className = "feedback incorrect";
+            }
+        }
+        
+        // Fonction pour vérifier les associations
+        function checkMatching(exerciseId, correctMatches) {
+            const feedbackDiv = document.getElementById(`feedback-${exerciseId}`);
+            let allCorrect = true;
+            let incorrectCount = 0;
+            
+            for (let i = 0; i < correctMatches.length; i++) {
+                const select = document.getElementById(`${exerciseId}-match${i + 1}`);
+                const userMatch = select.value;
+                
+                if (userMatch === "" || parseInt(userMatch) !== correctMatches[i]) {
+                    allCorrect = false;
+                    incorrectCount++;
+                    select.style.borderColor = "var(--incorrect-color)";
+                } else {
+                    select.style.borderColor = "var(--correct-color)";
+                }
+            }
+            
+            if (allCorrect) {
+                feedbackDiv.textContent = "Correct ! Toutes les associations sont bonnes.";
+                feedbackDiv.className = "feedback correct";
+            } else {
+                feedbackDiv.textContent = `Incorrect. ${incorrectCount} association(s) incorrecte(s).`;
+                feedbackDiv.className = "feedback incorrect";
+            }
+        }
+        
+        // Fonction pour vérifier les corrections d'erreurs
+        function checkCorrections(exerciseId, correctCorrections) {
+            const feedbackDiv = document.getElementById(`feedback-${exerciseId}`);
+            let allCorrect = true;
+            let incorrectCount = 0;
+            
+            for (let i = 0; i < correctCorrections.length; i++) {
+                const input = document.getElementById(`${exerciseId}-correction${i + 1}`);
+                const userCorrection = input.value.trim().toLowerCase();
+                const correctCorrection = correctCorrections[i].toLowerCase();
+                
+                if (userCorrection !== correctCorrection) {
+                    allCorrect = false;
+                    incorrectCount++;
+                    input.style.borderColor = "var(--incorrect-color)";
+                } else {
+                    input.style.borderColor = "var(--correct-color)";
+                }
+            }
+            
+            if (allCorrect) {
+                feedbackDiv.textContent = "Correct ! Toutes les corrections sont bonnes.";
+                feedbackDiv.className = "feedback correct";
+            } else {
+                feedbackDiv.textContent = `Incorrect. ${incorrectCount} correction(s) incorrecte(s).`;
+                feedbackDiv.className = "feedback incorrect";
+            }
+        }
+        
+        // Fonction pour réinitialiser un exercice
+        function resetExercise(exerciseId) {
+            // Réinitialiser les inputs radio
+            const radios = document.querySelectorAll(`input[name="${exerciseId}"]`);
+            radios.forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Réinitialiser les inputs text
+            const inputs = document.querySelectorAll(`[id^="${exerciseId}-blank"], [id^="${exerciseId}-correction"]`);
+            inputs.forEach(input => {
+                input.value = "";
+                input.style.borderColor = "";
+            });
+            
+            // Réinitialiser les selects
+            const selects = document.querySelectorAll(`[id^="${exerciseId}-match"]`);
+            selects.forEach(select => {
+                select.selectedIndex = 0;
+                select.style.borderColor = "";
+            });
+            
+            // Masquer le feedback
+            const feedbackDiv = document.getElementById(`feedback-${exerciseId}`);
+            feedbackDiv.textContent = "";
+            feedbackDiv.className = "feedback";
+        }
+    </script>
+</body>
+</html>
